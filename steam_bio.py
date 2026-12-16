@@ -20,6 +20,8 @@ import argparse
 import sys
 from pathlib import Path
 
+__version__ = "1.1.0"
+
 DEFAULT_WIDTH = 58
 
 
@@ -67,6 +69,7 @@ def read_input_lines(path, use_stdin):
 
 def build_parser():
     p = argparse.ArgumentParser(description="Generate a bordered ASCII-art bio box.")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("--title", action="append", default=[],
                    help="Title line for the top box (repeatable).")
     p.add_argument("--status", action="append", default=[],
